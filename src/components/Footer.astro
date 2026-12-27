@@ -1,0 +1,22 @@
+---
+import { site } from '@/lib/content';
+const columns = [
+  [['Work', '#work'], ['Process', '#process'], ['Artists', '#artists'], ['Pricing', '#estimate']],
+  [['Aftercare', '#care'], ['Visit', '#visit'], ['Instagram', site.instagram]],
+];
+---
+<footer class="overflow-x-clip bg-ink pt-[clamp(60px,8vw,120px)]">
+  <div class="wrap grid grid-cols-2 gap-[30px] md:grid-cols-[2fr_1fr_1fr]">
+    <p class="display col-span-2 max-w-[9em] text-[clamp(1.9rem,3vw,3rem)] leading-[1.05]! md:col-span-1">Custom tattoos and piercing in Kolkata.</p>
+    {columns.map((links, i) => (
+      <nav aria-label={i ? 'More' : 'Footer'} class="grid content-start justify-items-start">
+        {links.map(([label, href]) => <a href={href} class="inline-flex min-h-11 items-center font-medium underline-offset-4 hover:underline">{label}</a>)}
+      </nav>
+    ))}
+  </div>
+  <div data-mark aria-hidden="true" class="[view-timeline-name:--mark] display mt-[clamp(20px,4vw,60px)] h-[.86em] overflow-hidden text-center text-[37vw] leading-[.8]! tracking-[-.05em]! text-blood"><span class="block">{site.name}</span></div>
+  <div class="wrap flex flex-wrap justify-between gap-x-[30px] gap-y-1.5 pt-[22px] pb-[34px] text-[.96rem] text-soft">
+    <p>{site.demo ? 'Demo site. Studio name, artists, prices, address and photos are samples.' : `© ${new Date().getFullYear()} ${site.name} Tattoo`}</p>
+    <p>Website by <a class="underline underline-offset-4" href="https://shopfluence.souradipmaiti6.workers.dev">ShopFluence</a></p>
+  </div>
+</footer>

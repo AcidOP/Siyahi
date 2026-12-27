@@ -1,0 +1,32 @@
+---
+import { Picture } from 'astro:assets';
+import type { PhotoData } from '@/lib/content';
+import { resolvePhoto } from '@/lib/photos';
+
+interface Props {
+  photo: PhotoData;
+  /** Widths to generate, smallest first. */
+  widths?: number[];
+  sizes: string;
+  priority?: boolean;
+  decorative?: boolean;
+  class?: string;
+}
+const { photo, widths = [480, 800, 1200], sizes, priority = false, decorative = false, class: className } = Astro.props;
+const image = await resolvePhoto(photo.src);
+const shared = {
+  alt: decorative ? '' : photo.alt,
+  formats: ['avif', 'webp'] as ('avif' | 'webp')[],
+  fallbackFormat: 'jpg' as const,
+  quality: 68,
+  widths,
+  sizes,
+  priority,
+  class: className,
+  style: photo.focus ? `object-position:${photo.focus}` : undefined,
+  pictureAttributes: { class: 'contents' },
+};
+---
+{typeof image.src === 'string'
+  ? <Picture {...shared} src={image.src} width={(image as { width: number }).width} height={(image as { height: number }).height} />
+  : <Picture {...shared} src={image.src} />}

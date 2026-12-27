@@ -1,0 +1,19 @@
+---
+import { artists } from '@/lib/content';
+import Frame from './Frame.astro';
+---
+<section id="artists" class="bg-ink pt-section pb-[clamp(80px,10vw,150px)]">
+  <div class="wrap">
+    <h2 data-lines class="display mb-[clamp(36px,5vw,76px)] text-h2">Four artists, four specialities</h2>
+    <ul class="grid grid-cols-2 gap-x-3.5 gap-y-[34px] md:gap-6 lg:grid-cols-4">
+      {artists.map((a) => (
+        <li class="even:mt-11 md:even:mt-[clamp(30px,6vw,100px)]">
+          <Frame photo={a.photo} widths={[400, 800]} sizes="(max-width: 1000px) 46vw, 24vw" class="mb-5 aspect-3/4 [&_img]:grayscale" />
+          <h3 class="display text-h3 leading-[1.04]!">{a.name}</h3>
+          <p class="my-1 text-soft">{a.speciality}</p>
+          <a class="under" href="#visit" data-artist={a.name}>Ask for {a.name}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

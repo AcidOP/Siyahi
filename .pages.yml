@@ -1,0 +1,195 @@
+# Pages CMS (https://pagescms.org): what the studio can edit, and how it is labelled.
+media:
+  input: src/assets/photos
+  output: /photos
+  categories: [image]
+  rename: safe
+
+content:
+  - name: site
+    label: "Studio details"
+    type: "file"
+    path: "src/data/site.json"
+    fields:
+      - { name: "name", label: "Studio name", type: "string", required: true }
+      - { name: "whatsapp", label: "WhatsApp number", type: "string", description: "Digits only with country code, for example 919800000000" }
+      - { name: "phone", label: "Phone", type: "string", required: true }
+      - { name: "address", label: "Address", type: "text", required: true }
+      - { name: "hours", label: "Opening hours", type: "text", required: true }
+      - { name: "instagram", label: "Instagram link", type: "string", required: true }
+      - { name: "title", label: "Google title", type: "string", required: true }
+      - { name: "description", label: "Google description", type: "text", required: true }
+      - { name: "demo", label: "Demo mode", type: "boolean", description: "Hides the site from Google and shows the demo notes. Turn off at launch." }
+
+  - name: pricing
+    label: "Prices"
+    type: "file"
+    path: "src/data/pricing.json"
+    fields:
+      - { name: "setupFee", label: "Setup fee (₹)", type: "number", required: true }
+      - name: styles
+        label: "Styles"
+        type: "object"
+        list: true
+        fields:
+          - { name: "name", label: "Style", type: "string", required: true }
+          - { name: "rate", label: "Price per square inch (₹)", type: "number", required: true }
+          - { name: "key", label: "Short code", type: "string", required: true, description: "One word, no spaces. Used by the main styles." }
+      - { name: "placements", label: "Placements", type: "string", list: true }
+
+  - name: gallery
+    label: "Gallery"
+    type: "file"
+    path: "src/data/gallery.json"
+    list: true
+    fields:
+      - { name: "title", label: "Caption", type: "string", required: true }
+      - name: photo
+        label: "Photo"
+        type: "object"
+        fields:
+          - { name: "src", label: "Photo", type: "image", required: true }
+          - { name: "alt", label: "Describe the photo", type: "string", required: true, description: "For blind visitors and Google" }
+          - { name: "focus", label: "Focus point", type: "string", description: "Optional, for example 50% 30%" }
+
+  - name: work
+    label: "Main styles"
+    type: "file"
+    path: "src/data/work.json"
+    list: true
+    fields:
+      - { name: "title", label: "Title", type: "string", required: true }
+      - { name: "text", label: "Text", type: "text", required: true }
+      - { name: "style", label: "Style short code", type: "string", required: true }
+      - name: large
+        label: "Large photo"
+        type: "object"
+        fields:
+          - { name: "src", label: "Photo", type: "image", required: true }
+          - { name: "alt", label: "Describe the photo", type: "string", required: true, description: "For blind visitors and Google" }
+          - { name: "focus", label: "Focus point", type: "string", description: "Optional, for example 50% 30%" }
+      - name: small
+        label: "Small photo"
+        type: "object"
+        fields:
+          - { name: "src", label: "Photo", type: "image", required: true }
+          - { name: "alt", label: "Describe the photo", type: "string", required: true, description: "For blind visitors and Google" }
+          - { name: "focus", label: "Focus point", type: "string", description: "Optional, for example 50% 30%" }
+
+  - name: artists
+    label: "Artists"
+    type: "file"
+    path: "src/data/artists.json"
+    list: true
+    fields:
+      - { name: "name", label: "Name", type: "string", required: true }
+      - { name: "speciality", label: "Speciality", type: "string", required: true }
+      - name: photo
+        label: "Photo"
+        type: "object"
+        fields:
+          - { name: "src", label: "Photo", type: "image", required: true }
+          - { name: "alt", label: "Describe the photo", type: "string", required: true, description: "For blind visitors and Google" }
+          - { name: "focus", label: "Focus point", type: "string", description: "Optional, for example 50% 30%" }
+
+  - name: process
+    label: "How it works"
+    type: "file"
+    path: "src/data/process.json"
+    list: true
+    fields:
+      - { name: "title", label: "Step", type: "string", required: true }
+      - { name: "text", label: "Text", type: "text", required: true }
+      - name: photo
+        label: "Photo"
+        type: "object"
+        fields:
+          - { name: "src", label: "Photo", type: "image", required: true }
+          - { name: "alt", label: "Describe the photo", type: "string", required: true, description: "For blind visitors and Google" }
+          - { name: "focus", label: "Focus point", type: "string", description: "Optional, for example 50% 30%" }
+
+  - name: faq
+    label: "Questions"
+    type: "file"
+    path: "src/data/faq.json"
+    list: true
+    fields:
+      - { name: "question", label: "Question", type: "string", required: true }
+      - { name: "answer", label: "Answer", type: "text", required: true }
+
+  - name: home
+    label: "Home page text"
+    type: "file"
+    path: "src/data/home.json"
+    fields:
+      - name: hero
+        label: "Opening"
+        type: "object"
+        fields:
+          - { name: "line1", label: "Headline line 1", type: "string", required: true }
+          - { name: "line2", label: "Headline line 2", type: "string", required: true }
+          - { name: "text", label: "Text", type: "text", required: true }
+          - name: photo
+            label: "Photo"
+            type: "object"
+            fields:
+              - { name: "src", label: "Photo", type: "image", required: true }
+              - { name: "alt", label: "Describe the photo", type: "string", required: true, description: "For blind visitors and Google" }
+              - { name: "focus", label: "Focus point", type: "string", description: "Optional, for example 50% 30%" }
+      - { name: "statement", label: "Statement", type: "text", required: true }
+      - { name: "about", label: "About paragraphs", type: "text", list: true }
+      - name: aboutLarge
+        label: "About, large photo"
+        type: "object"
+        fields:
+          - { name: "src", label: "Photo", type: "image", required: true }
+          - { name: "alt", label: "Describe the photo", type: "string", required: true, description: "For blind visitors and Google" }
+          - { name: "focus", label: "Focus point", type: "string", description: "Optional, for example 50% 30%" }
+      - name: aboutSmall
+        label: "About, small photo"
+        type: "object"
+        fields:
+          - { name: "src", label: "Photo", type: "image", required: true }
+          - { name: "alt", label: "Describe the photo", type: "string", required: true, description: "For blind visitors and Google" }
+          - { name: "focus", label: "Focus point", type: "string", description: "Optional, for example 50% 30%" }
+      - name: piercing
+        label: "Piercing"
+        type: "object"
+        fields:
+          - { name: "title", label: "Title", type: "string", required: true }
+          - { name: "text", label: "Text", type: "text", required: true }
+          - name: photo
+            label: "Photo"
+            type: "object"
+            fields:
+              - { name: "src", label: "Photo", type: "image", required: true }
+              - { name: "alt", label: "Describe the photo", type: "string", required: true, description: "For blind visitors and Google" }
+              - { name: "focus", label: "Focus point", type: "string", description: "Optional, for example 50% 30%" }
+      - name: design
+        label: "Design only"
+        type: "object"
+        fields:
+          - { name: "title", label: "Title", type: "string", required: true }
+          - { name: "text", label: "Text", type: "text", required: true }
+          - name: photo
+            label: "Photo"
+            type: "object"
+            fields:
+              - { name: "src", label: "Photo", type: "image", required: true }
+              - { name: "alt", label: "Describe the photo", type: "string", required: true, description: "For blind visitors and Google" }
+              - { name: "focus", label: "Focus point", type: "string", description: "Optional, for example 50% 30%" }
+      - { name: "hygiene", label: "Hygiene points", type: "string", list: true }
+      - name: healing
+        label: "Healing timeline"
+        type: "object"
+        list: true
+        fields:
+          - { name: "when", label: "When", type: "string", required: true }
+          - { name: "what", label: "What to do", type: "text", required: true }
+      - name: visitPhoto
+        label: "Visit photo"
+        type: "object"
+        fields:
+          - { name: "src", label: "Photo", type: "image", required: true }
+          - { name: "alt", label: "Describe the photo", type: "string", required: true, description: "For blind visitors and Google" }
+          - { name: "focus", label: "Focus point", type: "string", description: "Optional, for example 50% 30%" }

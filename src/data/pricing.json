@@ -1,0 +1,50 @@
+{
+  "setupFee": 1500,
+  "styles": [
+    {
+      "key": "fine",
+      "name": "Fine line",
+      "rate": 450
+    },
+    {
+      "key": "script",
+      "name": "Script",
+      "rate": 400
+    },
+    {
+      "key": "bg",
+      "name": "Black and grey",
+      "rate": 550
+    },
+    {
+      "key": "religious",
+      "name": "Religious",
+      "rate": 600
+    },
+    {
+      "key": "geo",
+      "name": "Geometric",
+      "rate": 550
+    },
+    {
+      "key": "colour",
+      "name": "Colour",
+      "rate": 700
+    },
+    {
+      "key": "cover",
+      "name": "Cover-up",
+      "rate": 850
+    }
+  ],
+  "placements": [
+    "Forearm",
+    "Upper arm",
+    "Shoulder",
+    "Back",
+    "Chest",
+    "Ribs",
+    "Leg",
+    "Hand or neck"
+  ]
+}

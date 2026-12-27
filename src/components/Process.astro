@@ -1,0 +1,26 @@
+---
+import { process as steps } from '@/lib/content';
+import Frame from './Frame.astro';
+import Photo from './Photo.astro';
+---
+<section id="process" class="bg-stone py-section text-ink">
+  <div class="wrap">
+    <h2 data-lines class="display max-w-[11em] text-h2">From first message to healed skin</h2>
+    <div class="mt-[clamp(20px,3vw,50px)] md:grid md:grid-cols-12 md:gap-6">
+      <ol class="md:col-span-5">
+        {steps.map((s) => (
+          <li data-step class="mt-14 flex flex-col transition-opacity duration-500 md:mt-0 md:min-h-[74vh] md:justify-center md:data-[dim]:opacity-40">
+            <Frame photo={s.photo} widths={[480, 900]} sizes="92vw" class="mb-[22px] aspect-[4/3.4] w-full md:hidden" />
+            <h3 class="display text-[clamp(3rem,5.6vw,5.6rem)]">{s.title}</h3>
+            <p class="mt-[18px] max-w-[25em] text-[1.2rem]">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div aria-hidden="true" class="hidden md:col-span-6 md:col-start-7 md:block">
+        <div data-stack class="sticky top-[12vh] h-[76vh] overflow-hidden bg-coal">
+          {steps.map((s) => <div data-layer class="absolute inset-0 overflow-hidden"><Photo photo={s.photo} widths={[900, 1400]} sizes="50vw" decorative class="size-full object-cover" /></div>)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

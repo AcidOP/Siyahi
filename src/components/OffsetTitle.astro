@@ -1,0 +1,7 @@
+---
+interface Props { as?: 'h1' | 'h2'; lines: [string, string]; class?: string; indent?: string; immediate?: boolean }
+const { as: Tag = 'h2', lines, class: className, indent = 'pl-[9vw] md:pl-[17vw]', immediate = false } = Astro.props;
+---
+<Tag class:list={['display', className]} data-rise={immediate ? 'now' : ''}>
+  <span class="line"><span>{lines[0]}</span></span>{' '}<span class:list={['line', indent]}><span>{lines[1]}</span></span>
+</Tag>

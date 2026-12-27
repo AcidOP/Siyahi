@@ -1,0 +1,20 @@
+---
+import { home } from '@/lib/content';
+import Arrow from './Arrow.astro';
+import OffsetTitle from './OffsetTitle.astro';
+import Photo from './Photo.astro';
+const { hero } = home;
+---
+<section id="top" class="[view-timeline-name:--hero] relative h-svh min-h-[560px] overflow-hidden bg-ink">
+  <div data-hero-photo class="absolute top-0 right-[-34vw] h-[78%] w-[168vw] md:right-[-3vw] md:h-[112%] md:w-[max(74vw,118svh)]">
+    <Photo photo={hero.photo} widths={[800, 1200, 1800]} sizes="(max-width: 760px) 170vw, 85vw" priority class="size-full object-cover md:[mask-image:linear-gradient(90deg,transparent_0,#000_26%)]" />
+  </div>
+  <div class="pointer-events-none absolute inset-x-0 top-[30%] bottom-0 bg-[linear-gradient(transparent,rgb(8_9_10/.6)_32%,var(--color-ink)_60%)] md:top-[35%] md:bg-[linear-gradient(transparent,rgb(8_9_10/.55)_45%,var(--color-ink))]"></div>
+  <div data-hero-text class="absolute inset-x-0 bottom-0 z-[2] px-gut pb-[104px] md:pb-[clamp(104px,15svh,138px)]">
+    <OffsetTitle as="h1" immediate lines={[hero.line1, hero.line2]} class="text-[min(17.4vw,12.5svh)] leading-[.9]! md:text-[min(11.4vw,24svh)]" />
+    <div class="mt-[clamp(18px,3.4svh,34px)] flex flex-col items-start justify-between gap-x-10 gap-y-6 md:flex-row md:items-center">
+      <p class="max-w-[25em] text-[1.12rem]">{hero.text}</p>
+      <a class="btn" href="#work"><span>See the work</span><Arrow /></a>
+    </div>
+  </div>
+</section>

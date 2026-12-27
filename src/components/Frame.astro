@@ -1,0 +1,10 @@
+---
+// A photo that reveals upwards, then drifts slowly inside its frame while scrolling.
+import type { ComponentProps } from 'astro/types';
+import Photo from './Photo.astro';
+type Props = ComponentProps<typeof Photo>;
+const { class: className, ...photo } = Astro.props;
+---
+<div class:list={['frame', className]} data-frame>
+  <div class="frame-in"><Photo {...photo} /></div>
+</div>

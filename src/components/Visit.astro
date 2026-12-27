@@ -1,0 +1,17 @@
+---
+import { home, site } from '@/lib/content';
+import Booking from '@/islands/Booking';
+import Frame from './Frame.astro';
+import OffsetTitle from './OffsetTitle.astro';
+const details = [['Studio', site.address], ['Hours', site.hours], ['Phone', site.phone]];
+---
+<section id="visit" class="grid bg-blood md:grid-cols-2">
+  <div class="px-gut py-[clamp(80px,9vw,150px)]">
+    <OffsetTitle lines={['Come and', 'talk it over.']} indent="pl-[9vw]" class="text-[clamp(2.9rem,13.4vw,5rem)] leading-[.92]! md:text-[clamp(3rem,6.6vw,6.8rem)]" />
+    <Booking client:visible studio={site.name} whatsapp={site.whatsapp} demo={site.demo} />
+    <dl class="flex flex-wrap gap-x-12 gap-y-5">
+      {details.map(([k, v]) => <div><dt class="font-semibold">{k}</dt><dd class="whitespace-pre-line">{v}</dd></div>)}
+    </dl>
+  </div>
+  <Frame photo={home.visitPhoto} widths={[600, 1000, 1400]} sizes="(max-width: 760px) 100vw, 50vw" class="aspect-square md:aspect-auto md:min-h-full" />
+</section>

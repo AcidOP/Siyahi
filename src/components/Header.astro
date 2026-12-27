@@ -1,0 +1,19 @@
+---
+import { site } from '@/lib/content';
+import Arrow from './Arrow.astro';
+const links = [['Work', '#work'], ['Process', '#process'], ['Artists', '#artists'], ['Pricing', '#estimate'], ['Aftercare', '#care']];
+const plain = 'inline-flex min-h-11 items-center font-medium underline-offset-[.35em] decoration-1 hover:underline';
+---
+<header id="bar" class="group fixed inset-x-0 top-0 z-30 grid h-[66px] grid-cols-[auto_1fr] items-center px-gut transition-[transform,background-color] duration-500 ease-ink data-[solid]:bg-ink data-[up]:-translate-y-[101%] menu-open:transform-none! menu-open:bg-transparent! menu-open:transition-none lg:h-[76px] lg:grid-cols-[1fr_auto_1fr]">
+  <nav id="menu" aria-label="Main" class="invisible fixed inset-0 flex h-dvh flex-col justify-center gap-1 bg-blood px-gut pt-20 pb-10 transition-[clip-path,visibility] duration-700 ease-ink [clip-path:inset(0_0_100%_0)] menu-open:visible menu-open:[clip-path:inset(0)] lg:visible lg:static lg:h-auto lg:flex-row lg:justify-start lg:gap-7 lg:bg-transparent lg:p-0 lg:[clip-path:none]">
+    {links.map(([label, href]) => <a href={href} class:list={[plain, 'max-lg:font-display max-lg:text-[clamp(2.7rem,8.6svh,4.4rem)] max-lg:leading-[1.02] max-lg:font-light max-lg:tracking-[-.03em] max-lg:font-stretch-[87.5%]']}>{label}</a>)}
+    <a href="#visit" class="inline-flex min-h-11 items-center font-display text-[clamp(2.7rem,8.6svh,4.4rem)] leading-[1.02] font-light tracking-[-.03em] font-stretch-[87.5%] lg:hidden">Visit</a>
+  </nav>
+  <a href="#top" aria-label={`${site.name} Tattoo, back to top`} class="display relative z-[2] -order-1 pb-[.12em] text-[2.35rem] leading-none! lg:order-none">{site.name}</a>
+  <div class="relative z-[2] flex items-center justify-end gap-2.5 lg:gap-7">
+    <a href="#visit" class:list={[plain, 'max-lg:hidden']}>Visit</a>
+    <a href="#visit" class="btn min-h-11! max-lg:px-[18px]! max-lg:[&_svg]:hidden"><span>Book</span><Arrow /></a>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" class="inline-flex min-h-11 items-center pl-2.5 font-medium lg:hidden">Menu</button>
+  </div>
+  <i data-bar-line class="absolute inset-x-gut bottom-0 h-px origin-left bg-current opacity-20"></i>
+</header>

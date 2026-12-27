@@ -1,0 +1,28 @@
+---
+import '@/styles/global.css';
+import hanken from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+import playfair from '@/assets/fonts/playfair-light-condensed.woff2?url';
+interface Props { title: string; description: string; hidden: boolean }
+const { title, description, hidden } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#08090a" />
+    {hidden && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href={playfair} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={hanken} crossorigin />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-bone focus:px-4 focus:py-3 focus:text-ink">Skip to content</a>
+    <slot />
+  </body>
+</html>

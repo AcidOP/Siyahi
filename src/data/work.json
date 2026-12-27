@@ -1,0 +1,44 @@
+[
+  {
+    "title": "Black and grey",
+    "text": "Realism, portraits and full sleeves built from soft shading and deep blacks. The work people cross a room to look at.",
+    "style": "bg",
+    "large": {
+      "src": "https://images.unsplash.com/photo-1759247943688-5d47a84dd615?fm=jpg&fit=max&w=2000&q=85",
+      "alt": "Man with raised arms covered in traditional black and red tattoo sleeves",
+      "focus": "60% 40%"
+    },
+    "small": {
+      "src": "https://images.unsplash.com/photo-1522687533888-1078974f88ec?fm=jpg&fit=max&w=2000&q=85",
+      "alt": "Realistic black and grey lion tattoo on a forearm"
+    }
+  },
+  {
+    "title": "Religious and mythological",
+    "text": "Krishna, Shiva, Durga, mantras and mandalas. We check every symbol, script and direction with you before it goes near your skin.",
+    "style": "religious",
+    "large": {
+      "src": "https://images.unsplash.com/photo-1586243287039-23f4c8e2e7ab?fm=jpg&fit=max&w=2000&q=85",
+      "alt": "Large mandala tattoo on a woman’s shoulder blade",
+      "focus": "50% 30%"
+    },
+    "small": {
+      "src": "https://images.unsplash.com/photo-1729009223956-88c7e6fa3609?fm=jpg&fit=max&w=2000&q=85",
+      "alt": "Krishna with a peacock feather tattooed in colour on a forearm"
+    }
+  },
+  {
+    "title": "Colour and Japanese",
+    "text": "Dragons, waves, flowers. Colour packed in solid layers so it holds its strength as the years go by.",
+    "style": "colour",
+    "large": {
+      "src": "https://images.unsplash.com/photo-1778837224447-8f3b265035eb?fm=jpg&fit=max&w=2000&q=85",
+      "alt": "Red dragon tattoo wrapping around a forearm",
+      "focus": "20% 50%"
+    },
+    "small": {
+      "src": "https://images.unsplash.com/photo-1716948943021-cea8dc2d2c3f?fm=jpg&fit=max&w=2000&q=85",
+      "alt": "Yellow and black Japanese back piece"
+    }
+  }
+]

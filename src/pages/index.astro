@@ -1,0 +1,40 @@
+---
+import About from '@/components/About.astro';
+import Artists from '@/components/Artists.astro';
+import Care from '@/components/Care.astro';
+import Estimate from '@/components/Estimate.astro';
+import Footer from '@/components/Footer.astro';
+import GallerySection from '@/components/GallerySection.astro';
+import Header from '@/components/Header.astro';
+import Hero from '@/components/Hero.astro';
+import Process from '@/components/Process.astro';
+import Services from '@/components/Services.astro';
+import Visit from '@/components/Visit.astro';
+import Work from '@/components/Work.astro';
+import Dock from '@/islands/Dock';
+import Base from '@/layouts/Base.astro';
+import { pricing, site } from '@/lib/content';
+---
+<Base title={site.title} description={site.description} hidden={site.demo}>
+  <Header />
+  <main id="main" class="overflow-x-clip">
+    <Hero />
+    <About />
+    <Work />
+    <GallerySection />
+    <Process />
+    <Artists />
+    <Estimate />
+    <Services />
+    <Care />
+    <Visit />
+  </main>
+  <Footer />
+  <div id="dock" class="fixed bottom-[max(12px,env(safe-area-inset-bottom,0px))] left-1/2 z-[25] w-[calc(100vw-24px)] -translate-x-1/2 shadow-[0_14px_50px_rgb(0_0_0/.35)] transition-[translate,visibility] duration-700 ease-ink data-[away]:invisible data-[away]:translate-y-[170%] menu-open:invisible md:bottom-6 md:w-[min(880px,calc(100vw-2*var(--spacing-gut)))]">
+    <Dock client:idle styles={pricing.styles} setupFee={pricing.setupFee} />
+  </div>
+  <script>
+    import '@/scripts/page';
+    import '@/scripts/motion';
+  </script>
+</Base>

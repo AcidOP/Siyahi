@@ -1,0 +1,21 @@
+---
+import { home } from '@/lib/content';
+import { large } from '@/lib/mandala';
+import Frame from './Frame.astro';
+---
+<section id="about" class="relative bg-stone pt-[clamp(90px,15vw,220px)] pb-[clamp(90px,12vw,190px)] text-ink">
+  <svg data-mandala viewBox="-500 -500 1000 1000" aria-hidden="true" class="absolute top-[4vw] right-[-75vw] w-[150vw] fill-none stroke-ink opacity-30 [stroke-width:1.1] md:top-[-4vw] md:right-[-18vw] md:w-[min(1050px,95vw)]">
+    {large.map((ring) => <path pathLength={ring.parts} d={ring.d} />)}
+  </svg>
+  <div class="wrap relative">
+    <p data-words class="display max-w-[17.5em] text-[clamp(2.2rem,5.1vw,5.1rem)] leading-[1.04]! text-pretty!">{home.statement}</p>
+    <div class="mt-[clamp(56px,9vw,140px)] grid grid-cols-2 items-start gap-x-4 gap-y-7 md:grid-cols-12 md:gap-x-6 md:gap-y-0">
+      <Frame photo={home.aboutLarge} sizes="(max-width: 760px) 80vw, 40vw" class="col-span-2 mr-[12vw] aspect-4/5 md:col-span-5 md:mr-0" />
+      <div class="col-span-2 space-y-4 text-[1.12rem] md:col-span-3 md:col-start-7 md:pt-[3vw]">
+        {home.about.map((p) => <p>{p}</p>)}
+        <a class="under" href="#artists">Meet the artists</a>
+      </div>
+      <Frame photo={home.aboutSmall} widths={[400, 800]} sizes="(max-width: 760px) 50vw, 24vw" class="col-start-2 aspect-3/4 md:col-span-3 md:col-start-10 md:mt-[22vw]" />
+    </div>
+  </div>
+</section>

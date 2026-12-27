@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/hanken-grotesk';
+
+/* Playfair cut down to the one weight and width used here: far smaller than the full family. Licence beside the file. */
+@font-face {
+  font-family: 'Playfair Variable'; font-style: normal; font-display: swap; font-weight: 300; font-stretch: 87.5%;
+  unicode-range: U+0020-00FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2026;
+  src: url('../assets/fonts/playfair-light-condensed.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Playfair Variable'; font-style: normal; font-display: swap; font-weight: 300; font-stretch: 87.5%; unicode-range: U+20B9;
+  src: url('../assets/fonts/playfair-rupee.woff2') format('woff2-variations');
+}
+
+@theme {
+  --color-ink: #08090a;
+  --color-coal: #131415;
+  --color-bone: #f0eeea;
+  --color-stone: #e2e0dc;
+  --color-blood: #601519;
+  --color-soft: #cfccc7;
+
+  --font-display: 'Playfair Variable', 'Playfair Display', 'Times New Roman', serif;
+  --font-sans: 'Hanken Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
+
+  --breakpoint-md: 761px;
+  --breakpoint-lg: 1001px;
+  --spacing-gut: clamp(18px, 4.2vw, 64px);
+  --spacing-section: clamp(90px, 12vw, 180px);
+  --ease-ink: cubic-bezier(0.2, 0.75, 0.15, 1);
+
+  --text-h2: clamp(2.7rem, 6vw, 5.9rem);
+  --text-h3: clamp(1.9rem, 2.8vw, 2.7rem);
+}
+
+@custom-variant menu-open (&:where(html.open *));
+
+@layer base {
+  html { background: var(--color-ink); color-scheme: dark; }
+  body { background: var(--color-ink); color: var(--color-bone); font: 400 17px/1.55 var(--font-sans); }
+  p { text-wrap: pretty; }
+  button, select, summary, input[type='range'], input[type='radio'] { cursor: pointer; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  astro-slot, astro-island { display: contents; }
+}
+
+@utility wrap { max-width: 1560px; margin-inline: auto; padding-inline: var(--spacing-gut); }
+@utility display {
+  font-family: var(--font-display); font-weight: 300; font-stretch: 87.5%; font-optical-sizing: auto;
+  letter-spacing: -0.035em; line-height: 0.98; text-wrap: balance;
+}
+
+@layer components {
+  .btn {
+    position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: space-between; gap: 26px;
+    min-height: 50px; padding-inline: 20px; border: 1px solid currentColor; font-size: 1rem; font-weight: 500; white-space: nowrap; transition: color 0.45s var(--ease-ink);
+  }
+  .btn::before { content: ''; position: absolute; inset: -1px; z-index: -1; background: var(--color-bone); transform: translateY(101%); transition: transform 0.45s var(--ease-ink); }
+  .btn svg { width: 26px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.2; transition: transform 0.45s var(--ease-ink); }
+  .btn-solid { background: var(--color-bone); color: var(--color-ink); border-color: var(--color-bone); }
+  .btn-solid::before { background: var(--color-blood); }
+  .btn-ink { background: var(--color-ink); color: var(--color-bone); border-color: var(--color-ink); }
+  .btn-ink::before { background: var(--color-blood); }
+  .btn-blood { background: var(--color-blood); color: var(--color-bone); border-color: var(--color-blood); }
+  .btn-blood::before { background: var(--color-ink); }
+  @media (hover: hover) {
+    .btn:hover { color: var(--color-ink); }
+    .btn:is(.btn-solid, .btn-ink, .btn-blood):hover { color: var(--color-bone); }
+    .btn:hover::before { transform: none; }
+    .btn:hover svg { transform: translateX(5px); }
+  }
+
+  .under { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; background: linear-gradient(currentColor 0 0) 0 calc(100% - 9px) / 100% 1px no-repeat; transition: background-size 0.5s var(--ease-ink); }
+  @media (hover: hover) { .under:hover { background-size: 35% 1px; } }
+
+  /* one masked line of a two-line, offset headline */
+  .line { display: block; overflow: clip; padding: 0.06em 0.06em 0.2em 0; margin-bottom: -0.2em; }
+  .line > span { display: inline-block; }
+
+  /* headings split by GSAP: room for descenders inside each mask */
+  .split-line { padding-bottom: 0.2em; }
+  .split-line-mask { margin-bottom: -0.2em; }
+
+  .frame { position: relative; overflow: clip; background: var(--color-coal); }
+  .frame-in { position: absolute; inset: 0; overflow: clip; }
+  .frame img { position: absolute; left: 0; top: -11%; width: 100%; height: 122%; max-width: none; object-fit: cover; }
+
+  .range { appearance: none; background: none; width: 100%; height: 44px; margin: 0; }
+  .range::-webkit-slider-runnable-track { height: 1px; background: currentColor; }
+  .range::-moz-range-track { height: 1px; background: currentColor; }
+  .range::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: -13px; border-radius: 50%; background: var(--color-blood); border: 0; }
+  .range::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: var(--color-blood); border: 0; }
+
+  .plus::after { content: ''; flex: none; width: 15px; height: 15px; background: linear-gradient(currentColor 0 0) center / 100% 1px no-repeat, linear-gradient(currentColor 0 0) center / 1px 100% no-repeat; transition: transform 0.5s var(--ease-ink); }
+  [open] > .plus::after { transform: rotate(135deg); }
+}
+
+/* ---- Motion ----
+   Anything tied directly to scroll position uses CSS scroll timelines where the browser has them: those run
+   off the main thread, so they stay smooth even while the page is busy. GSAP does the rest in src/scripts/motion.ts. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-lines] { visibility: hidden; }
+  .js [data-lines].is-ready { visibility: visible; }
+
+  .js [data-rise] .line > span { transform: translateY(118%); transition: transform 1.25s var(--ease-ink); }
+  .js [data-rise] .line + .line > span { transition-delay: 0.12s; }
+  .js [data-rise].is-in .line > span { transform: none; }
+  .js [data-rise='now'] .line > span { transform: none; transition: none; animation: rise 1.25s var(--ease-ink) both; }
+  .js [data-rise='now'] .line + .line > span { animation-delay: 0.12s; }
+
+  .js .frame-in { clip-path: inset(100% 0 0 0); transition: clip-path 1.4s var(--ease-ink); }
+  .js .frame.is-in .frame-in { clip-path: inset(0); }
+  .js [data-layer]:not(:first-child) { clip-path: inset(100% 0% 0% 0%); }
+
+  .js [data-mandala]:not(.is-in) { visibility: hidden; }
+
+  .js [data-hero-photo] img { animation: arrive 2.4s var(--ease-ink) both; }
+  .js [data-bar-line] { animation: grow 1.6s 0.3s var(--ease-ink) both; }
+
+  /* Separate properties on purpose: the `animation` shorthand gets merged with the timeline when minified, which browsers reject. */
+  @supports (animation-timeline: view()) {
+    .frame img, [data-mandala], [data-hero-photo], [data-hero-text], [data-mark] span { animation-timing-function: linear; animation-fill-mode: both; }
+    .frame img { animation-name: drift; animation-timeline: view(); }
+    [data-rail] .frame img { animation-name: none; }
+    [data-mandala] { animation-name: turn; animation-timeline: view(); }
+    [data-hero-photo] { animation-name: sink; animation-timeline: --hero; animation-range: exit; }
+    [data-hero-text] { animation-name: leave; animation-timeline: --hero; animation-range: exit; }
+    [data-mark] span { animation-name: surface; animation-timeline: --mark; animation-range: entry; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@keyframes rise { from { transform: translateY(118%); } }
+@keyframes arrive { from { opacity: 0; transform: scale(1.09); } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes drift { from { transform: translateY(-8%); } to { transform: translateY(8%); } }
+@keyframes turn { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
+@keyframes sink { to { transform: translateY(24%); } }
+@keyframes leave { 33% { opacity: 0; } to { opacity: 0; transform: translateY(-16%); } }
+@keyframes surface { from { transform: translateY(62%); } }

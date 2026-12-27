@@ -1,0 +1,36 @@
+[
+  {
+    "name": "Ishaan",
+    "speciality": "Black and grey, portraits",
+    "photo": {
+      "src": "https://images.unsplash.com/photo-1604449325317-4967c715538a?fm=jpg&fit=max&w=2000&q=85",
+      "alt": "Tattoo artist in a mask working under a bright lamp"
+    }
+  },
+  {
+    "name": "Mrinal",
+    "speciality": "Religious, large scale",
+    "photo": {
+      "src": "https://images.unsplash.com/photo-1513078094721-e7b6e0394a6a?fm=jpg&fit=max&w=2000&q=85",
+      "alt": "Tattoo artist leaning over a client’s arm",
+      "focus": "50% 30%"
+    }
+  },
+  {
+    "name": "Tara",
+    "speciality": "Fine line, script",
+    "photo": {
+      "src": "https://images.unsplash.com/photo-1573208425302-e94dd243fa91?fm=jpg&fit=max&w=2000&q=85",
+      "alt": "Tattoo artist drawing a fine line tattoo on a forearm"
+    }
+  },
+  {
+    "name": "Kabir",
+    "speciality": "Colour, Japanese",
+    "photo": {
+      "src": "https://images.unsplash.com/photo-1552627019-947c3789ffb5?fm=jpg&fit=max&w=2000&q=85",
+      "alt": "Tattoo artist in a cap concentrating on a piece",
+      "focus": "30% 40%"
+    }
+  }
+]

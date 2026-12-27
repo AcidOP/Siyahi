@@ -1,0 +1,19 @@
+---
+import { gallery } from '@/lib/content';
+import Gallery from '@/islands/Gallery';
+import Frame from './Frame.astro';
+import OffsetTitle from './OffsetTitle.astro';
+---
+<section id="gallery" class="bg-blood pt-section pb-[clamp(80px,10vw,150px)]">
+  <div class="wrap"><OffsetTitle lines={['Small, large,', 'first or fifteenth.']} class="text-[clamp(2.9rem,13.4vw,5rem)] leading-[.92]! md:text-[clamp(3rem,8.4vw,8.6rem)]" /></div>
+  <div data-gallery class="pt-[clamp(28px,4vw,56px)]">
+  <Gallery client:visible label="More tattoo styles, scroll sideways">
+    {gallery.map((g, i) => (
+      <figure class:list={['flex-none w-[70vw]', i % 3 === 0 ? 'md:w-[clamp(260px,33vw,540px)]' : 'md:w-[clamp(230px,25vw,400px)]']}>
+        <Frame photo={g.photo} widths={[500, 900]} sizes="(max-width: 760px) 70vw, 33vw" class="h-[92vw] md:h-[min(37vw,590px,66svh)] [&_img]:pointer-events-none" />
+        <figcaption class="mt-3.5 font-medium">{g.title}</figcaption>
+      </figure>
+    ))}
+  </Gallery>
+  </div>
+</section>

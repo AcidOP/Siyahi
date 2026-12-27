@@ -1,0 +1,70 @@
+{
+  "hero": {
+    "line1": "Your story,",
+    "line2": "worn for life.",
+    "text": "Custom tattoos and piercing in Kolkata, drawn from scratch for one person at a time.",
+    "photo": {
+      "src": "https://images.unsplash.com/photo-1759247943094-38c725526a5d?fm=jpg&fit=max&w=2000&q=85",
+      "alt": "Man seen from behind with a detailed tattoo across his whole back and one arm",
+      "focus": "50% 18%"
+    }
+  },
+  "statement": "Nothing here comes out of a catalogue. You bring the reason, we bring the drawing, and nobody picks up a needle until the two match.",
+  "about": [
+    "Siyahi is the word for ink. We’re a small studio of four artists, and each of us works in a style we’ve spent years on.",
+    "We take one client per artist at a time. No queue behind you, no rush, and no surprise on the bill."
+  ],
+  "aboutLarge": {
+    "src": "https://images.unsplash.com/photo-1482329033286-79a3d24413b4?fm=jpg&fit=max&w=2000&q=85",
+    "alt": "Artist bent over a client’s arm, colouring a traditional tattoo"
+  },
+  "aboutSmall": {
+    "src": "https://images.unsplash.com/photo-1643984920001-dc7b2d197165?fm=jpg&fit=max&w=2000&q=85",
+    "alt": "Close view of a tattoo machine shading an arm"
+  },
+  "piercing": {
+    "title": "Piercing",
+    "text": "Ears, nose, brow and body. Implant-grade titanium, needles only, never a gun.",
+    "photo": {
+      "src": "https://images.unsplash.com/photo-1692220527262-094906b793e5?fm=jpg&fit=max&w=2000&q=85",
+      "alt": "Ear with several gold piercings and a neck tattoo",
+      "focus": "50% 30%"
+    }
+  },
+  "design": {
+    "title": "Design only",
+    "text": "Live in another city? We’ll draw it and send print-ready files for your own artist.",
+    "photo": {
+      "src": "https://images.unsplash.com/photo-1537209383625-19584677a4d3?fm=jpg&fit=max&w=2000&q=85",
+      "alt": "Tattooed artist inking a large black and white drawing"
+    }
+  },
+  "hygiene": [
+    "New needle and ink caps for every client, opened in front of you",
+    "Hospital-grade autoclave for anything that’s reused",
+    "Chair, lamp and machine wrapped fresh for each session",
+    "Vegan inks, with batch numbers on your aftercare card"
+  ],
+  "healing": [
+    {
+      "when": "Days 1 to 3",
+      "what": "Keep the film on. It protects the tattoo while you get on with your day."
+    },
+    {
+      "when": "Days 4 to 14",
+      "what": "Wash gently, pat dry, thin layer of balm. It will flake. Don’t pick at it."
+    },
+    {
+      "when": "Weeks 3 to 4",
+      "what": "Still no swimming or direct sun. The colour settles and sharpens."
+    },
+    {
+      "when": "After that",
+      "what": "Sunscreen, always. Come in for your free touch-up if any spot looks light."
+    }
+  ],
+  "visitPhoto": {
+    "src": "https://images.unsplash.com/photo-1595747644932-abb68f85f419?fm=jpg&fit=max&w=2000&q=85",
+    "alt": "Studio interior with framed art, a tattoo chair and an artist preparing"
+  }
+}

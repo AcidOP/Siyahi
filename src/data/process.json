@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Talk",
+    "text": "Sit down with us, or start on WhatsApp. Tell us what it means, where it goes and what you want to spend. Twenty minutes, no charge.",
+    "photo": {
+      "src": "https://images.unsplash.com/photo-1775135981378-4e7c1767436d?fm=jpg&fit=max&w=2000&q=85",
+      "alt": "Artist and client talking in a dark studio lined with framed drawings"
+    }
+  },
+  {
+    "title": "Draw",
+    "text": "Your artist draws it from scratch for your body, not for a flat sheet of paper. You see it a few days before and change what you like.",
+    "photo": {
+      "src": "https://images.unsplash.com/photo-1769485016772-c5a4234a6be3?fm=jpg&fit=max&w=2000&q=85",
+      "alt": "Hand-drawn tattoo designs spread across a wooden table"
+    }
+  },
+  {
+    "title": "Tattoo",
+    "text": "Sealed needles, opened in front of you. We place the stencil until it sits right, then we work at a pace you’re comfortable with.",
+    "photo": {
+      "src": "https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?fm=jpg&fit=max&w=2000&q=85",
+      "alt": "Gloved hands tattooing a forearm under a warm light"
+    }
+  },
+  {
+    "title": "Heal",
+    "text": "You leave wrapped, with written aftercare and your artist’s number. We check in after a week, and the first touch-up is free.",
+    "photo": {
+      "src": "https://images.unsplash.com/photo-1736628283631-8d9c8167fa88?fm=jpg&fit=max&w=2000&q=85",
+      "alt": "Small healed line tattoo on a finger"
+    }
+  }
+]

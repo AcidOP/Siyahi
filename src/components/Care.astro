@@ -1,0 +1,30 @@
+---
+import { faq, home } from '@/lib/content';
+const title = 'display mb-[clamp(26px,3.4vw,50px)] text-[clamp(2.5rem,4.9vw,4.8rem)]';
+const row = 'border-t border-bone/25 py-[18px]';
+---
+<section id="care" class="bg-ink py-section">
+  <div class="wrap">
+    <div class="grid gap-[clamp(48px,8vw,130px)] md:grid-cols-2">
+      <div>
+        <h2 data-lines class={title}>Clean, every single time</h2>
+        <ul>{home.hygiene.map((h) => <li class={row}>{h}</li>)}</ul>
+      </div>
+      <div>
+        <h2 data-lines class={title}>Healing takes a month</h2>
+        <ol>{home.healing.map((h) => <li class:list={[row, 'grid gap-x-4 gap-y-0.5 md:grid-cols-[8em_1fr]']}><b class="font-semibold">{h.when}</b><span>{h.what}</span></li>)}</ol>
+      </div>
+    </div>
+    <div class="mt-section grid gap-[clamp(24px,5vw,80px)] md:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
+      <h2 data-lines class={title}>Good questions</h2>
+      <div class="border-b border-bone/25">
+        {faq.map((f, i) => (
+          <details open={i === 0} class="border-t border-bone/25">
+            <summary class="plus flex min-h-[72px] list-none items-center justify-between gap-5 py-3 text-[1.15rem] font-medium md:text-[1.22rem] [&::-webkit-details-marker]:hidden">{f.question}</summary>
+            <p class="max-w-[38em] pr-2.5 pb-7 text-soft md:pr-[50px]">{f.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
