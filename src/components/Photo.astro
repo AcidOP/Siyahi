@@ -1,7 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import type { PhotoData } from '@/lib/content';
-import { resolvePhoto } from '@/lib/photos';
+import { resolvePhoto, unsplash } from '@/lib/photos';
 
 interface Props {
   photo: PhotoData;
@@ -13,7 +13,9 @@ interface Props {
   class?: string;
 }
 const { photo, widths = [480, 800, 1200], sizes, priority = false, decorative = false, class: className } = Astro.props;
-const image = await resolvePhoto(photo.src);
+// While developing, sample photos come ready-made from Unsplash, because converting them on the spot takes seconds.
+const quick = import.meta.env.DEV && photo.src.startsWith('https://images.unsplash.com/');
+const image = quick ? null : await resolvePhoto(photo.src);
 const shared = {
   alt: decorative ? '' : photo.alt,
   formats: ['avif', 'webp'] as ('avif' | 'webp')[],
@@ -27,6 +29,8 @@ const shared = {
   pictureAttributes: { class: 'contents' },
 };
 ---
-{typeof image.src === 'string'
-  ? <Picture {...shared} src={image.src} width={(image as { width: number }).width} height={(image as { height: number }).height} />
-  : <Picture {...shared} src={image.src} />}
+{!image
+  ? <img src={unsplash(photo.src, widths.at(-1)!)} srcset={widths.map((w) => `${unsplash(photo.src, w)} ${w}w`).join(', ')} sizes={sizes} alt={shared.alt} class={className} style={shared.style} loading={priority ? 'eager' : 'lazy'} decoding="async" />
+  : typeof image.src === 'string'
+    ? <Picture {...shared} src={image.src} width={(image as { width: number }).width} height={(image as { height: number }).height} />
+    : <Picture {...shared} src={image.src} />}

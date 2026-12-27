@@ -95,7 +95,7 @@ export default function Gallery({ label, children }: { label: string; children?:
         </div>
       </div>
       <div
-        ref={rail} data-rail role="region" aria-label={label} tabIndex={0}
+        ref={rail} data-rail suppressHydrationWarning /* motion.ts may add data-pinned before React starts */ role="region" aria-label={label} tabIndex={0}
         onScroll={progress} onKeyDown={keys} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
         onWheel={(e) => { if (rail.current!.hasAttribute('data-pinned') && Math.abs(e.deltaX) > Math.abs(e.deltaY)) moveTo(rail.current!.scrollLeft + e.deltaX); }}
         className="flex cursor-grab items-start gap-[clamp(12px,1.3vw,20px)] overflow-x-auto overscroll-x-contain px-[max(var(--spacing-gut),calc((100vw-1560px)/2+var(--spacing-gut)))] select-none [scrollbar-width:none] active:cursor-grabbing data-[pinned]:overflow-x-hidden"

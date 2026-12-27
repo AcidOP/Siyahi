@@ -1,10 +1,12 @@
 ---
-// A photo that reveals upwards, then drifts slowly inside its frame while scrolling.
+// A blurred preview shows at once, the photo wipes in over it, then drifts slowly inside its frame while scrolling.
 import type { ComponentProps } from 'astro/types';
+import { preview } from '@/lib/photos';
 import Photo from './Photo.astro';
 type Props = ComponentProps<typeof Photo>;
 const { class: className, ...photo } = Astro.props;
+const blur = await preview(photo.photo.src);
 ---
-<div class:list={['frame', className]} data-frame>
+<div class:list={['frame', className]} data-frame style={{ backgroundImage: blur, backgroundPosition: photo.photo.focus }}>
   <div class="frame-in"><Photo {...photo} /></div>
 </div>

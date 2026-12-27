@@ -34,11 +34,29 @@ const loaded = (img: HTMLImageElement | null) => new Promise<void>((done) => {
   setTimeout(done, 4000);
 });
 
-// Fetch each photo about a screen and a half before it is needed
-once(all('.frame, [data-stack]'), '150% 0px', (box) => all<HTMLImageElement>('img', box).forEach((img) => { img.loading = 'eager'; }));
+// Photos near the screen are fetched first. Once the page is quiet the rest follow in order, so they are ready before
+// anyone reaches them, even with a fast scroll or a menu jump. Skipped on data saver and very slow connections.
+const fetchNow = (img: HTMLImageElement) => { img.loading = 'eager'; };
+once(all('.frame, [data-stack]'), '150% 0px', (box) => all<HTMLImageElement>('img', box).forEach(fetchNow));
+whenQuiet(() => {
+  const { connection } = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } };
+  if (connection?.saveData || /2g/.test(connection?.effectiveType ?? '')) return;
+  const queue = all<HTMLImageElement>('main img').filter((img) => !img.complete && img.getClientRects().length);
+  const next = async (): Promise<void> => {
+    const img = queue.shift();
+    if (!img) return;
+    fetchNow(img);
+    await loaded(img);
+    return next();
+  };
+  for (let i = 0; i < 3; i++) void next();
+});
 
 if (!calm) {
-  once(all('[data-frame]'), '0px 0px -12% 0px', (frame) => { loaded(frame.querySelector('img')).then(() => frame.classList.add('is-in')); });
+  const reveal = (frame: Element) => { loaded(frame.querySelector('img')).then(() => frame.classList.add('is-in')); };
+  once(all('[data-frame]').filter((frame) => !frame.closest('[data-gallery]')), '0px 0px -4% 0px', reveal);
+  // The whole gallery at once: photos further along must not wait until they slide into view
+  once(all('[data-gallery]'), '0px', (gallery) => all('[data-frame]', gallery).forEach(reveal));
   once(all('[data-rise=""]'), '0px 0px -10% 0px', (title) => title.classList.add('is-in'));
 
   // Headings, split into the lines they really wrap to

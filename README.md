@@ -33,7 +33,7 @@ You need [Node.js](https://nodejs.org) 22.23.4 or newer, and [Git](https://git-s
 
 4. Open <http://localhost:4321>. The page updates by itself when you save a file. Press `Ctrl + C` in the terminal to stop.
 
-You need an internet connection, because the sample photos are fetched from Unsplash. The first load and the first build are slower while the photos are prepared.
+You need an internet connection, because the sample photos are fetched from Unsplash. The first build takes about half a minute while the photos are prepared.
 
 ## Commands
 
