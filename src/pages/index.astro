@@ -24,15 +24,15 @@ import { pricing, site } from '@/lib/content';
     <GallerySection />
     <Process />
     <Artists />
-    <Estimate />
+    <!-- <Estimate /> -->
     <Services />
     <Care />
     <Visit />
   </main>
   <Footer />
-  <div id="dock" class="fixed bottom-[max(12px,env(safe-area-inset-bottom,0px))] left-1/2 z-[25] w-[calc(100vw-24px)] -translate-x-1/2 shadow-[0_14px_50px_rgb(0_0_0/.35)] transition-[translate,visibility] duration-700 ease-ink data-[away]:invisible data-[away]:translate-y-[170%] menu-open:invisible md:bottom-6 md:w-[min(880px,calc(100vw-2*var(--spacing-gut)))]">
+  <!-- <div id="dock" class="fixed bottom-[max(12px,env(safe-area-inset-bottom,0px))] left-1/2 z-[25] w-[calc(100vw-24px)] -translate-x-1/2 shadow-[0_14px_50px_rgb(0_0_0/.35)] transition-[translate,visibility] duration-700 ease-ink data-[away]:invisible data-[away]:translate-y-[170%] menu-open:invisible md:bottom-6 md:w-[min(880px,calc(100vw-2*var(--spacing-gut)))]">
     <Dock client:idle styles={pricing.styles} setupFee={pricing.setupFee} />
-  </div>
+  </div> -->
   <script>
     import '@/scripts/page';
     import '@/scripts/motion';
